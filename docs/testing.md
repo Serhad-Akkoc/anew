@@ -1,14 +1,16 @@
 # Testing
 
-> **Template — filled during bootstrap.**
+> **Template â€” filled during bootstrap.**
 
 ## The contract
-- Every acceptance criterion maps to at least one test (criterion ↔ test map lives in the plan).
+- Every acceptance criterion maps to at least one test (criterion â†” test map lives in the plan).
 - Tests assert **behavior**, not implementation details or mere status codes.
-- The whole suite runs inside `scripts/check` — one command, everywhere.
+- The whole suite runs inside `scripts/check` â€” one command, everywhere.
 
 ## Frameworks & layout
-<!-- Test framework(s), where tests live, naming pattern. -->
+- Node.js `node:test` and TypeScript integration/unit tests live in `extensions/vscode/test/*.test.ts`.
+- The VS Code package runs `npm run typecheck` and `npm test`.
+- `scripts/selftest` exercises core scripts and workflow behavior.
 
 ## What must be tested
 <!-- e.g. every business rule (BR-n), every boundary/forbidden dependency; the e2e journeys and
@@ -22,7 +24,7 @@
    has them names at bootstrap the few critical journeys they cover and a budget (journeys and
    minutes, under "What must be tested"). Over budget, no e2e test is added: the next test goes a
    layer down, or an existing one moves down.
-3. **What exists runs in check.** Every test, e2e included, is a check step — slow suites
+3. **What exists runs in check.** Every test, e2e included, is a check step â€” slow suites
    full-only (Two speeds). A suite outside check costs its upkeep and proves nothing: it is never
    evidence, and nobody sees it break.
 4. A UI criterion also needs a screenshot against the spec's User experience (Evidence for UI
@@ -31,25 +33,25 @@
 
 ## Protected-tests rule
 Weakening asserts, deleting, or skipping tests to reach green is forbidden. A red test triggers
-`prompts/recovery/red-test.md` (R-02) — first decide what is wrong: code, test, or spec.
+`prompts/recovery/red-test.md` (R-02) â€” first decide what is wrong: code, test, or spec.
 
 **Lists that grow.** A list that later work extends (navigation, menus, report columns):
-- its test asserts what its criterion needs — the items it adds, in order where order matters —
+- its test asserts what its criterion needs â€” the items it adds, in order where order matters â€”
   not the whole list, unless the exact list is the behavior;
 - when a shipped test pins an exact list and a criterion of the new spec adds an item, adding
   that item to the expected list is an allowed edit: it removes no expectation. It is on the
   plan's file list and named in the commit message; no spec revision is needed;
-- except where the list's exactness is itself the behavior — an allow-list (roles, permissions,
+- except where the list's exactness is itself the behavior â€” an allow-list (roles, permissions,
   accepted values: "nothing else is accepted") or any list in a sensitive area (`docs/domain.md`).
   There an added item removes the expectation that it is refused, so that change is its own
-  mini-spec (CHANGE lane, `workflows/change-request.md`) — even when a feature spec needs it —
+  mini-spec (CHANGE lane, `workflows/change-request.md`) â€” even when a feature spec needs it â€”
   with `Supersedes: <NNNN>/AC-x` naming the shipped criterion; the shipped spec stays as it is;
 - removing or loosening an expectation stays forbidden, and reordering an exact list changes
-  behavior — it needs the criterion that orders it.
+  behavior â€” it needs the criterion that orders it.
 
 ## Characterization tests
 Before refactoring untested code (`workflows/refactor.md`) and for brownfield change requests
-(`workflows/change-request.md`, Preserved behavior), pin the current behavior first — warts
+(`workflows/change-request.md`, Preserved behavior), pin the current behavior first â€” warts
 included. They are written from observation, not from what the code "should" do.
 
 ## Evidence for UI criteria
@@ -64,8 +66,8 @@ human's visual sign-off.
    - with the app in its deterministic mode (Determinism) and its data stubbed;
    - with the script and the images outside the repo and outside check, in a temporary directory
      that is deleted after the SHIP gate. They are never stored in the repo (Evidence policy).
-2. **Look.** The SHIP gate shows them as one gallery (state → image). The ship approval covers
-   looking at them; it is not a separate decision. The evidence table records `S-1…S-n
+2. **Look.** The SHIP gate shows them as one gallery (state â†’ image). The ship approval covers
+   looking at them; it is not a separate decision. The evidence table records `S-1â€¦S-n
    agent-captured, judged by <name> at SHIP, <date>`.
 3. **PR.** With a PR, the human may attach the screenshots before the gate closes; without one,
    the gate is enough.
@@ -77,10 +79,10 @@ A screenshot proves a criterion only against the spec's "User experience": every
 
 ## Evidence policy
 1. **Evidence is referenced, not stored.** Each acceptance criterion's evidence is a pointer: the
-   test's name and the command that reproduces it (`./scripts/check`). The criterion ↔ evidence
+   test's name and the command that reproduces it (`./scripts/check`). The criterion â†” evidence
    table in the spec/plan is the only evidence artifact that lives in the repo.
 2. **Reproducible evidence is never filed.** No saved check output, console dumps, coverage reports
-   or log copies in the repo — git history and CI runs already archive every execution.
+   or log copies in the repo â€” git history and CI runs already archive every execution.
 3. **Non-reproducible evidence** (a human-captured screenshot, a one-off measurement, an
    external-system confirmation) goes into the pull request (description or attachment), or,
    with no PR, is shown at the SHIP gate; the evidence table links to it or names it. It is the
@@ -105,7 +107,7 @@ A screenshot proves a criterion only against the spec's "User experience": every
      is listed as "not from check" with its parent and never fails the test, so no idle machine
      is needed. The known limit: work a step hands to a process that ran before the first run
      (an earlier daemon, a browser a URL opener reuses) counts as not from check too.
-   Memory is reported, not judged. Kernel threads (`[kworker/…]` on Linux) are left out: no step
+   Memory is reported, not judged. Kernel threads (`[kworker/â€¦]` on Linux) are left out: no step
    can start one. Zombies still count. The agent runs both profiles whenever `scripts/check.conf`
    changes. That is part of BUILD's Done, never an acceptance criterion. The gate shows one line,
    `Residue: clean (fast + full)`. A human decides only on RESIDUE FOUND, given the leaking step
@@ -114,9 +116,9 @@ A screenshot proves a criterion only against the spec's "User experience": every
    seconds back for a flat memory profile.
 4. Interactive modes (watchers, dev servers, REPLs) never belong in check. e2e, where a project
    has it, runs single-worker and headless by default; one component owns the app-under-test
-   lifecycle — started for the run, stopped at the end, including on failure and timeout.
-5. **Data counts too.** Every run starts from a known state: what a run writes — database rows,
-   files, queues, uploaded objects — never reaches the next run, also after a run killed halfway.
+   lifecycle â€” started for the run, stopped at the end, including on failure and timeout.
+5. **Data counts too.** Every run starts from a known state: what a run writes â€” database rows,
+   files, queues, uploaded objects â€” never reaches the next run, also after a run killed halfway.
    Use a fresh database (or schema) per run, or seed and clean up inside the same step, keeping its
    exit code. The residue test measures processes and memory only; tests that pass on a clean state
    and fail on a used one are this rule failing, not the code (R-02, environment first).
@@ -125,28 +127,28 @@ A screenshot proves a criterion only against the spec's "User experience": every
 1. `./scripts/check` is still the one way to ask "is this good?"; `--fast` is a speed of the
    contract, not a second contract.
 2. **Fast green is a working state; only full green is evidence.** Per step, per finding, per
-   iteration → `--fast`. Segment exits, PROVE steps, recovery-ramp exits, the verify table and CI
-   → `CHECK GREEN (full, …)`. `scripts/doctor` warns when a shipped spec, or in CI the pull
-   request description, shows `CHECK GREEN (fast, …)` and no `(full, …)`.
+   iteration â†’ `--fast`. Segment exits, PROVE steps, recovery-ramp exits, the verify table and CI
+   â†’ `CHECK GREEN (full, â€¦)`. `scripts/doctor` warns when a shipped spec, or in CI the pull
+   request description, shows `CHECK GREEN (fast, â€¦)` and no `(full, â€¦)`.
 3. Fast: compile and the quick tests (unit, lint). Full only: long integration suites, e2e, and
-   any single step over ~a minute — the minute is a per-step threshold, not a total for the fast
+   any single step over ~a minute â€” the minute is a per-step threshold, not a total for the fast
    profile; fast has no fixed total. Bootstrap decides per stack and tags the steps `[fast]` in
    check.conf. When fast grows too long to iterate with, take steps out in this order: lint
    first, then formatting, then unit tests; compilation stays longest.
 4. **Split a test step by a selector, never by a list.** The fast step selects with a filter
    (a category, trait, tag or namespace) and the full-only step runs the same filter inverted,
-   so "fast ∪ the rest = every test" holds by construction: a test added later still runs in
-   one of them. Splitting by naming projects or files leaves a silent hole — a new one that is
+   so "fast âˆª the rest = every test" holds by construction: a test added later still runs in
+   one of them. Splitting by naming projects or files leaves a silent hole â€” a new one that is
    not added to check.conf runs in neither profile while check stays green.
 5. Durations come from check itself (`<== <step> (n s)` per step, the total in the green line).
-   Decide a split, or report a profile's duration, on the median of at least 3 runs — single
+   Decide a split, or report a profile's duration, on the median of at least 3 runs â€” single
    runs vary too much to decide on.
-6. **A full green is evidence for its commit — run it once.** When `CHECK GREEN (full, …)` exists
+6. **A full green is evidence for its commit â€” run it once.** When `CHECK GREEN (full, â€¦)` exists
    for the exact commit at hand (the builder's handoff, or a CI run), review, verify and the gates
-   cite it — the line, plus the CI run link and its commit SHA, which must equal HEAD — instead of
-   running full again. A new commit needs a new full run — with one exception: a commit whose
+   cite it â€” the line, plus the CI run link and its commit SHA, which must equal HEAD â€” instead of
+   running full again. A new commit needs a new full run â€” with one exception: a commit whose
    diff against the commit with the cited full green touches only `specs/` (the ship commit:
-   spec moved to done/, criteria ticked, evidence table, scorecard) inherits that green — once
+   spec moved to done/, criteria ticked, evidence table, scorecard) inherits that green â€” once
    `./scripts/doctor --strict` has judged the ship itself before it is committed, output shown
    (the inherited green never saw the move or the ticks). The evidence names both SHAs and the
    proof: `git diff --name-only <green-sha> HEAD -- . ':!specs/'` prints nothing (a tree diff;
@@ -163,19 +165,19 @@ A screenshot proves a criterion only against the spec's "User experience": every
    the pushed commit, that run is the full green (rule 6): do not also run full locally before
    pushing.
 9. **A step states what it needs of the machine.** A step that needs a toolchain version, a
-   container runtime or a service gets `requires <step>: <command>` in check.conf — a command the
+   container runtime or a service gets `requires <step>: <command>` in check.conf â€” a command the
    project writes, exit 0 = met; ANEW names no tool (ANEW-0011). check runs them before the first
-   step (unmet → red, never skipped); doctor says which profile this machine can run. A profile
+   step (unmet â†’ red, never skipped); doctor says which profile this machine can run. A profile
    that cannot run here is decided at bootstrap or plan time, not found at BUILD's end (R-13).
 
 ## Determinism
-Flaky tests are fixed, not retried or skipped — see R-03. Evidence of a fix: 5 consecutive green runs.
+Flaky tests are fixed, not retried or skipped â€” see R-03. Evidence of a fix: 5 consecutive green runs.
 An infrastructure failure outside the tests (mirror timeout, lost runner) is not a flake: rerun
 only the failed jobs and write the cause down (R-03 tells the two apart).
 
 **The app under test runs in a deterministic mode.** Animations and transitions are off; the
 clock, time zone, locale and random seeds are fixed; third-party services are replaced by stubs.
-A test that measures or asserts while an animation runs is waiting on time, not on state — its
+A test that measures or asserts while an animation runs is waiting on time, not on state â€” its
 result depends on the machine's speed. Turn motion off in both places the stack offers: the test
 tool's setting (e.g. a reduced-motion preference) and the app's own switch for test builds.
 Bootstrap records how this stack does it under "Frameworks & layout"; a decision that is not

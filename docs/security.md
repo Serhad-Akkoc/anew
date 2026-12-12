@@ -7,14 +7,19 @@
 - Agents never print secret values, even when debugging.
 
 ## Input & output
-<!-- Validation strategy at boundaries; what is escaped/encoded; what never leaks in error messages. -->
+- Validate external paths and command inputs at shell and TypeScript boundaries.
+- Errors must not expose secrets, credentials, or unrelated workspace content.
+- Shell execution and workspace file access are sensitive areas.
 
 ## AuthN / AuthZ
-<!-- Who may call what; where authorization is enforced; default-deny statements. -->
+- Repository scripts run only within the user's authorized workspace context.
+- CI uses least-privilege permissions.
+- No remote or release action is invoked without explicit project configuration.
 
 ## Dependencies
-<!-- Policy for adding new dependencies: who approves, what gets checked (license, maintenance, CVEs). -->
+- Dependencies must be minimal and pinned or locked.
+- Adding a dependency requires license, maintenance, and vulnerability review.
+- Keep third-party libraries out of core shell workflow behavior unless necessary and checked.
 
 ## Review lens
-Security is a mandatory dimension of every independent review (see `prompts/review.md`), not a
-separate afterthought phase.
+Security is a mandatory dimension of every independent review, not a separate afterthought phase.

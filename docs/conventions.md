@@ -1,39 +1,38 @@
 # Conventions
 
-> **Template — filled during bootstrap.** Only rules that are real: every rule here should be
-> either enforced by tooling (preferred) or checked in review. Aspirations don't belong here.
+> **Template — filled during bootstrap.**
 
 ## Language
-<!-- Set at bootstrap (step 0) and mirrored in AGENTS.md. Changing it later is allowed — edit both
-     places; existing documents are not translated retroactively. -->
-- Chat language (interviews, sessions): <!-- e.g. Turkish -->
-- Document language (docs/, specs, plans, ADRs, review and verify reports): <!-- e.g. Turkish -->
+- Chat language (interviews, sessions): English
+- Document language (docs/, specs, plans, ADRs, review and verify reports): English
 - Always English (protocol, not prose): ANEW core files, template headings and field labels,
   `Status:` values (Draft / Approved / In progress / Shipped), `Approved by / on:`, `Source:`.
-- Code identifiers, branch names, commit messages: <!-- default English; decide consciously -->
-- Agent messages (handoff summaries, refusals, `Next:` lines): chat language; command names, file
-  paths and protocol fields verbatim.
+- Code identifiers, branch names, and commit messages: English.
+- Agent messages: English; command names, file paths, and protocol fields remain verbatim.
 
 ## Language & framework versions
-<!-- Pin what matters. -->
+- Node.js 24 in CI; VS Code API ^1.90.0; TypeScript ^7.0.2; esbuild ^0.28.2.
+- Core workflow scripts are POSIX shell scripts.
 
 ## Naming
-<!-- Files, types, tests, branches — whatever the team must keep consistent. -->
+- Use existing TypeScript, shell, and file naming patterns; new types and functions use descriptive English names.
+- Test files live in `extensions/vscode/test/*.test.ts`.
+- Feature/spec branches use the repository's existing conventions; bootstrap uses `chore/bootstrap`.
 
 ## Error handling
-<!-- The one blessed pattern. What never leaks to users. -->
+- Shell scripts return explicit non-zero exit codes and print actionable errors.
+- TypeScript code reports failures clearly; secrets and credentials never appear in messages or logs.
 
 ## Data rules
-<!-- e.g. money/percentages use decimal types; timestamps are UTC; IDs are ... -->
+- Use UTC or explicitly named time zones for timestamps.
+- Protocol and product text remains deterministic and English unless localization is explicit.
+- Test runs start with known data and clean up state within the same step.
 
 ## Known traps
-<!-- Starts empty. One line per trap of this stack that a builder can know up front:
-     "<trap> — <what to do instead> — from <spec/finding>". A line is added when triage marks a
-     finding real and the reviewer says a build-time rule would have caught it; the human
-     approves it at triage as Amendment A-n and the Developer writes it in the fix round.
-     Builders read this section before the first plan step.
-     A trap that tooling can catch moves to "Enforced by tooling" instead. -->
+- Node.js 24/TypeScript 7 compatibility — verify in CI and the typecheck step.
+- Windows shell portability — keep core scripts POSIX-compatible.
 
 ## Enforced by tooling
-<!-- List what the compiler/linter/analyzers already enforce, so review doesn't re-litigate it.
-Wire new rules into `scripts/check` whenever possible — prose is advice, tooling is law. -->
+- TypeScript typecheck via `npm run typecheck`.
+- Node tests via `npm test`.
+- CI runs `./scripts/doctor --strict`, `./scripts/selftest`, and the check contract.

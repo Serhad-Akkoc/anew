@@ -1,24 +1,33 @@
 # Domain
 
 > **Template — filled during bootstrap.** The shared language between business, humans, and agents.
-> If a term isn't here, expect the AI to invent its own meaning for it.
 
 ## Ubiquitous language
-<!-- One row per term. Same word = same meaning, everywhere: code, specs, conversation. -->
-
 | Term | Meaning | Notes / not to be confused with |
 |---|---|---|
-| | | |
+| Spec | Approved work definition and acceptance criteria | Not a plan or implementation |
+| Plan | Step-by-step implementation plan derived from an approved spec | Must record approval before build |
+| Gate | Human or recorded approval stop | No next phase until the gate is resolved |
+| Review | Independent read-only check of the diff against the spec | Must not be performed by the producer |
+| Verify | Evidence table mapping criteria to reproducible proof | QA does not change production code |
+| Ship | Human merge and release approval | Never waives an unprovable criterion |
 
 ## Business rules
-<!-- Numbered, testable statements. e.g. "BR-3: An order in status Delivered is immutable." -->
+- BR-1: No spec, no code.
+- BR-2: No build before an approved plan.
+- BR-3: The producer does not verify its own work.
+- BR-4: Done requires scripts/check green and criterion evidence.
+- BR-5: Tests are never weakened or deleted to reach green.
+- BR-6: Shipped specs are immutable.
 
 ## Key domain invariants
-<!-- Things that must NEVER be violated, regardless of feature pressure. -->
+- Gate state and shipped-spec state remain truthful and file-backed.
+- Core workflow behavior has a tool-neutral shell interface.
+- Adapters and UI components do not own independent policy.
 
 ## Sensitive areas
-<!-- Where a mistake costs money, access or legal standing (e.g. payments, identity, personal
-     data). A spec that touches one says so in Constraints (`Sensitive area: <name>`); there the
-     clarify gate is asked in lite too, every gate stays the human's (no Approvals: auto),
-     every fix round but a documents-only one is re-reviewed, and every criterion is proven red by one deliberate break
-     (workflows/README.md, Modes). "None" is a valid answer. -->
+- Gate and verification implementation
+- Shipped-spec protection
+- Security rules
+- Shell/process execution
+- Release and packaging behavior
