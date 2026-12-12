@@ -14,5 +14,3 @@ fix-2 lands here with `Deferred by: auto`). Nothing lands here without that deci
   — Recommendation: <the reviewer's action> — Deferred by: <name, or auto>, <YYYY-MM-DD>, <why>
   A decision deferred at bootstrap (its REPORT) uses Source: bootstrap <YYYY-MM-DD>.
 -->
-
-- **B-0001** — Fix local Node.js 24 prerequisite for verification — Source: bootstrap 2026-12-12 — Severity: environment — Recommendation: install/activate Node.js 24 and rerun doctor/check/residue — Deferred by: human, 2026-12-12, administrator approval was not completed.
